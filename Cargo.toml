@@ -1,0 +1,36 @@
+[package]
+name = "spotify-nvim"
+version = "0.1.0"
+edition = "2024"
+authors = ["Dheebz"]
+description = "Neovim plugin for Spotify control via spotify-cli"
+license = "MIT OR Apache-2.0"
+rust-version = "1.85"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Neovim bindings
+nvim-oxi = { version = "0.5", features = ["neovim-0-10"] }
+
+# spotify-cli for types and potential code reuse
+spotify-cli = { path = "../spotify-cli" }
+
+# Async runtime (needed for socket communication)
+tokio = { version = "1", features = ["rt", "net", "io-util", "sync", "time"] }
+
+# Serialization (re-export from spotify-cli, but explicit for clarity)
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+thiserror = "2"
+
+# Cross-platform directories
+dirs = "5"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
